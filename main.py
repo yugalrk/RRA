@@ -3,6 +3,14 @@
 from rag.main import app
 
 if __name__ == "__main__":
-    import uvicorn
+    import subprocess
+    import sys
     
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # Use uv run to ensure we're using the correct virtual environment with rank-bm25
+    subprocess.run(
+        [
+            "uv", "run", "--with", "rank-bm25", "uvicorn", "rag.main:app",
+            "--host", "0.0.0.0",
+            "--port", "8000"
+        ]
+    )
