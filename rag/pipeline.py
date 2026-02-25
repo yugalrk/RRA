@@ -197,12 +197,21 @@ class RAGPipeline:
         
         return len(chunks)
 
-    def retrieve(self, query: str, k: Optional[int] = None) -> List[Document]:
+    def retrieve(
+        self,
+        query: str,
+        k: Optional[int] = None,
+        use_hybrid: bool = True,
+        alpha: Optional[float] = None,
+    ) -> List[Document]:
         """Retrieve relevant documents for a query.
 
         Args:
             query: The search query.
             k: Number of documents to retrieve.
+            use_hybrid: Whether to use hybrid search (default: True).
+            alpha: Weight for hybrid search (0=keyword only, 1=semantic only, default: 0.5).
+                   Only used if use_hybrid is True.
 
         Returns:
             List of relevant documents.
@@ -213,13 +222,18 @@ class RAGPipeline:
             logger.warning("No documents loaded, loading now...")
             self.load_documents()
 
-        return self.vector_store.similarity_search(query, k=k)
+        if use_hybrid:
+            return self.vector_store.hybrid_search(query, k=k, alpha=alpha)
+        else:
+            return self.vector_store.similarity_search(query, k=k)
 
     def generate_answer(
         self,
         query: str,
         retrieve_k: Optional[int] = None,
         return_context: bool = False,
+        use_hybrid: bool = True,
+        alpha: Optional[float] = None,
     ) -> Union[str, tuple[str, List[Document]]]:
         """Generate an answer to a question using RAG.
 
@@ -227,6 +241,9 @@ class RAGPipeline:
             query: The user's question.
             retrieve_k: Number of documents to retrieve.
             return_context: Whether to return the retrieved documents.
+            use_hybrid: Whether to use hybrid search (default: True).
+            alpha: Weight for hybrid search (0=keyword only, 1=semantic only, default: 0.5).
+                   Only used if use_hybrid is True.
 
         Returns:
             The generated answer, or tuple of (answer, documents) if return_context=True.
@@ -234,7 +251,7 @@ class RAGPipeline:
         logger.info(f"Processing query: {query[:50]}...")
 
         # Retrieve relevant documents
-        docs = self.retrieve(query, k=retrieve_k or self.top_k)
+        docs = self.retrieve(query, k=retrieve_k or self.top_k, use_hybrid=use_hybrid, alpha=alpha)
 
         if not docs:
             logger.warning("No relevant documents found")

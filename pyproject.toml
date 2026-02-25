@@ -26,6 +26,7 @@ dependencies = [
     "pymupdf>=1.24.0",
     "pypdf",
     "arxiv>=2.1.0",
+    "rank-bm25>=0.2.2",
 ]
 
 [project.optional-dependencies]
