@@ -5,9 +5,12 @@ A production-ready Retrieval Augmented Generation (RAG) application that uses Ol
 ## Features
 
 - **Multi-format Document Support**: Load TXT, Markdown, PDF, DOCX, and HTML files
+- **Hybrid Search**: Combines semantic (embedding-based) and keyword (BM25) search for better retrieval
+- **Configurable Search**: Adjust the balance between semantic and keyword search using the alpha parameter
 - **Semantic Search**: Uses embeddings for intelligent document retrieval
 - **Local LLM**: Powered by Ollama for private, offline-capable inference
 - **REST API**: FastAPI-based endpoints for easy integration
+- **Streamlit UI**: Interactive web interface for easy document querying
 - **Production Ready**: Includes logging, error handling, Docker support
 
 ## Prerequisites
