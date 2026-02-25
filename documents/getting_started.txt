@@ -1,0 +1,53 @@
+# Getting Started with RAG Application
+
+Welcome to the RAG (Retrieval Augmented Generation) application! This guide will help you understand how to use the system.
+
+## What is RAG?
+
+RAG is a technique that enhances the capabilities of a Large Language Model (LLM) by giving it access to external knowledge bases. Instead of relying solely on the model's training data, RAG allows the model to retrieve relevant information from your documents in real-time.
+
+## Key Features
+
+- **Document Loading**: Supports multiple file formats including TXT, Markdown, PDF, DOCX, and HTML
+- **Text Chunking**: Automatically splits documents into manageable chunks for better retrieval
+- **Semantic Search**: Uses embeddings to find semantically similar content
+- **Question Answering**: Get accurate answers based on your documents
+
+## How to Use
+
+### 1. Start the Server
+
+Run the following command to start the API server:
+
+```bash
+python -m rag.main
+```
+
+The server will start on http://localhost:8000
+
+### 2. Add Your Documents
+
+Place your documents in the `documents` folder. The system will automatically detect and process them.
+
+### 3. Query the System
+
+Send a POST request to the query endpoint:
+
+```json
+{
+  "query": "What is RAG?",
+  "return_context": true
+}
+```
+
+## API Endpoints
+
+- `POST /api/v1/query` - Ask a question
+- `GET /api/v1/status` - Check system status
+- `POST /api/v1/documents/load` - Reload documents
+- `POST /api/v1/documents/upload` - Upload a new document
+- `DELETE /api/v1/documents/clear` - Clear all documents
+
+## Configuration
+
+You can customize the application by creating a `.env` file or modifying the settings in `rag/config.py`.
